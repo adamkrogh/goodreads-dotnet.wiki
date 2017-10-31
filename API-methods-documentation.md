@@ -1,3 +1,0 @@
-# A Goodreads .NET API Client documentation.
-
-Will be soon...
