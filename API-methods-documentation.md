@@ -1,5 +1,5 @@
 ### Authors endpoints
-##### Non-authorized client
+##### Unauthorized client
 ``` csharp
 // Get the author information for the given Id.
 var author = await client.Authors.GetByAuthorId(authorId);
@@ -22,7 +22,7 @@ var authorFollowing = await client.AuthorsFollowing.Show(authorFollowingId);
 ```
 
 ### Books endpoints
-##### Non-authorized client
+##### Unauthorized client
 ``` csharp
 // Get book information by ISBN.
 var book= await client.Books.GetByIsbn(isbn);
@@ -50,4 +50,33 @@ var workIds = await client.Books.GetWorkIdsForBookIds(bookIds);
 
 // Get review statistics for a list of books by ISBN10 or ISBN13.
 var reviewStats = await client.Books.GetReviewStatsForIsbns(isbns);
+```
+
+### Comments endpoints
+#### Unauthorized client
+``` csharp
+// Get list of comments.
+var comments = await client.Comments.Get(resourceId, type, page)
+```
+##### Authorized client
+``` csharp
+// Create a comment.
+await client.Comments.Create(resourceId, type, comment);
+```
+
+### Events endpoints
+#### Unauthorized client
+``` csharp
+// Shows events nearby the authenticating user or you can get a list of events near a location by passing latitude/longitude, country code or postal code coordinates.
+var events = await client.Events.GetEvents(latitude, longitude, countryCode, postalCode);
+```
+
+### Followers endpoints
+#### Authorized client
+``` csharp
+// Follow an user.
+var userFollowing = await client.Followers.Follow(userId);
+
+// Unfollow an user
+await client.Followers.Unfollow(userId);
 ```
