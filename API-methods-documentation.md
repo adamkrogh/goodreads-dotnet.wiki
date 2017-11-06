@@ -80,3 +80,45 @@ var userFollowing = await client.Followers.Follow(userId);
 // Unfollow an user
 await client.Followers.Unfollow(userId);
 ```
+
+### Friends endpoints
+#### Authorized client
+``` csharp
+// Sends a friend request to a user
+await client.Friends.AddFriend(userId);
+
+// Get the current user's friend requests.
+var requests = await client.Friends.GetFriendRequests(page);
+
+// Confirm or decline a friend request.
+await client.Friends.ConfirmRequest(friendRequestId, response);
+```
+
+### Groups endpoints
+#### Unuthorized client
+``` csharp
+// Get a list of groups the user specified.
+var groups = await client.Groups.GetListByUser(userId, sortProperty);
+
+// Search group by specified titles and descriptions.
+var groups = await client.Groups.GetGroups(search, page);
+
+// Get info about a group by specified id.
+await client.Groups.GetInfo(groupId, sortProperty, orderInfo);
+
+// Get list of members of the specified group.
+await client.Groups.GetMembers(groupId, names, page, sortProperty);
+```
+
+#### Authorized client
+``` csharp
+// Join the current user to a given group.
+await client.Groups.Join(groupId);
+```
+
+### Notifications endpoints
+#### Authorized client
+``` csharp
+// Get any new notifications for the current user.
+var notifications = await client.Notifications.GetNotifications(userId);
+```
