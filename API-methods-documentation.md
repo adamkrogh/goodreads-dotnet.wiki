@@ -122,3 +122,40 @@ await client.Groups.Join(groupId);
 // Get any new notifications for the current user.
 var notifications = await client.Notifications.GetNotifications(userId);
 ```
+
+### Owned books endpoints
+#### Authorized client
+``` csharp
+// Get a list of owned books for the specified user.
+var books = await client.OwnedBooks.GetOwnedBooks(userId, page);
+
+// Get an owned book, including the current owner's user id.
+var book = await client.OwnedBooks.GetOwnedBookInfo(ownedBookId);
+
+// Get an owned book, including the current owner's user id.
+var book = await client.OwnedBooks.AddOwnedBook(bookId, code, description, purchaseDate, purchaseLocation, bcid);
+
+// Deletes a book a user owns.
+await client.OwnedBooks.DeleteOwnedBook(ownedBookId);
+```
+
+### Quotes endpoints
+#### Authorized client
+``` csharp
+// Add a quote.
+await client.Quotes.Add(authorId, authorName, quote, bookId, isbn);
+```
+
+### ReadStatuses endpoints
+#### Unauthorized client
+``` csharp
+// Get information about a read status update.
+var status = await client.ReadStatuses.GetReadStatus(readStatusId);
+```
+
+### Recommendation endpoints
+#### Authorized client
+``` csharp
+// Get information about a particular recommendation that one user made for another (include comments and likes).
+var recommendation = await client.Recommendations.GetRecommendation(recommendatiomId);
+```
