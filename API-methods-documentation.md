@@ -157,5 +157,29 @@ var status = await client.ReadStatuses.GetReadStatus(readStatusId);
 #### Authorized client
 ``` csharp
 // Get information about a particular recommendation that one user made for another (include comments and likes).
-var recommendation = await client.Recommendations.GetRecommendation(recommendatiomId);
+var recommendation = await client.Recommendations.GetRecommendation(recommendationId);
+```
+### Reviews endpoint
+#### Unauthorized client
+``` csharp
+// Get a review by a Goodreads review id with paginated comments.
+var reviews = await client.Reviews.GetById(reviewId, commentsPage);
+
+// Get a review for a user and book, and optionally find the review
+var reviewDetail = await client.Reviews.GetByUserIdAndBookId(userId, bookId, findReviewOnDifferentEdition);
+
+// Get a list of book reviews on a user's account. Several optional parameters, allow for custom sorting and searching for this list.
+var reviews = await client.Reviews.GetListByUser(userId, shelfName, sort, searchQuery, order, page, pagesize);
+
+// Get the most recent reviews that have been posted to Goodreads, for all users.
+var reviews = await client.Reviews.GetRecentReviewsForAllMembers();
+```
+
+#### Authorized client
+``` csharp
+// Create a review for the authenticated user on the given book with some optional information.
+var reviewId = await client.Reviews.Create(bookId, reviewText, rating, dateRead, shelfName);
+
+// Edit a review with the given id.
+await client.Reviews.Edit(reviewId, reviewText, rating, dateRead, shelfName);
 ```
