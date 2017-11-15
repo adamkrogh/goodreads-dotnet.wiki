@@ -184,7 +184,7 @@ var reviewId = await client.Reviews.Create(bookId, reviewText, rating, dateRead,
 await client.Reviews.Edit(reviewId, reviewText, rating, dateRead, shelfName);
 ```
 
-### Reviews endpoint
+### Series endpoint
 #### Unauthorized client
 ``` csharp
 // Get all the series an author has written.
