@@ -6,5 +6,5 @@ To start working with the **Goodreads-dotnet** you have to get a Goodreads devel
 
 After getting a developer key you are able to authorize in Goodreads API. Please look at the [Authorization page](https://github.com/adamkrogh/goodreads-dotnet/wiki/Authorization) for detailed example. There are some more examples in our [Demo page](https://github.com/adamkrogh/goodreads-dotnet/wiki/Demo). When you're authorized you can call all [available API endpoints](https://github.com/adamkrogh/goodreads-dotnet/wiki/API-methods).
 
-Enjoy **Goodreads-dotnet** and luck with your projects. 
+Enjoy **Goodreads-dotnet** and good luck with your projects. 
 
