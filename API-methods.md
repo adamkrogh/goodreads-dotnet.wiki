@@ -212,3 +212,26 @@ var userShelf = await client.Shelves.AddShelf(shelf, exclusive, sortable, featur
 // Edit a user book shelf.
 var userShelf = await client.Shelves.EditShelf(shelfId, shelf, exclusive, sortable, featured);
 ``` 
+
+### Topics endpoint
+#### Unauthorized client
+``` csharp
+// Get a list of topics in a group's folder specified either by folder id or by group id.
+var topics = await client.Topics.GetTopics(folderId, groupId, page, sort, order);
+``` 
+
+#### Authorized client
+``` csharp
+// Get info about specified topic.
+var topic = await client.Topics.GetInfo(topicId);
+
+// Get a list of topics from a specified group that have comments added since the last time the user viewed the topic.
+var topics = await client.Topics.GetUnreadTopics(groupId, viewed, page, sort, order);
+```
+
+### Updates endpoint
+#### Authorized client
+``` csharp
+// Add a book to a shelf.
+var updates = await client.Updates.GetFriendsUpdates(type, filter, maxUpdates);
+```
