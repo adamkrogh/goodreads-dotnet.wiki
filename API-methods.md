@@ -196,3 +196,19 @@ var series = await client.Series.GetListByWorkId(workId);
 // Gets detailed information about the series, including all the works that belong to it.
 var series = await client.Series.GetById(seriesId);
 ``` 
+
+### Shelves endpoint
+#### Unauthorized client
+``` csharp
+// Add a book to a shelf.
+await client.Shelves.AddBookToShelf(shelf, bookId, action);
+
+// Add a list of books to many current user's shelves.
+await client.Shelves.AddBooksToShelves(shelves, bookIds);
+
+// Add a user book shelf.
+var userShelf = await client.Shelves.AddShelf(shelf, exclusive, sortable, featured);
+
+// Edit a user book shelf.
+var userShelf = await client.Shelves.EditShelf(shelfId, shelf, exclusive, sortable, featured);
+``` 
