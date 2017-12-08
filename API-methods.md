@@ -227,6 +227,9 @@ var topic = await client.Topics.GetInfo(topicId);
 
 // Get a list of topics from a specified group that have comments added since the last time the user viewed the topic.
 var topics = await client.Topics.GetUnreadTopics(groupId, viewed, page, sort, order);
+
+//  Create a new topic.
+var topic = await client.Topics.CreateTopic(type, subjectId, folderId, title, isQuesion, comment, addToUpdateFeed, needDigest);
 ```
 
 ### Updates endpoint
@@ -234,4 +237,51 @@ var topics = await client.Topics.GetUnreadTopics(groupId, viewed, page, sort, or
 ``` csharp
 // Add a book to a shelf.
 var updates = await client.Updates.GetFriendsUpdates(type, filter, maxUpdates);
+```
+
+### Users endpoint
+#### Unauthorized client
+``` csharp
+// Gets the public information for a Goodreads user.
+var user = await client.Users.GetByUserId(userId);
+
+// Gets the public information for a Goodreads user by username.
+var user = await client.Users.GetByUsername(username);
+
+// Gets a paginated list of friends for the given Goodreads user id.
+var users = await client.Users.GetListOfFriends(userId, page, sort);
+
+// Get an people the given user is following.
+var userFollowngs = await client.Users.GetUserFollowing(userId, page);
+
+// Get an people the given user is following.
+var userFollowers = await client.Users.GetUsersFollowers(userId, page);
+``` 
+
+#### Authorized client
+``` csharp
+// Gets the Goodreads user id of the authenticated connection.
+var userId = await client.Users.GetAuthenticatedUserId();
+
+// Get stats comparing your books to another member's.
+var topics = await client.Users.CompareUserBooks(userId);
+```
+
+### User statuses endpoint
+#### Unauthorized client
+``` csharp
+// Get most recent user statuses on the site.
+var statuses = await client.UserStatuses.GetRecentUsersStatuses();
+
+// Get information about a user status update.
+var status = await client.UserStatuses.GetUserStatus(userStatusId);
+``` 
+
+#### Authorized client
+``` csharp
+// Create a status updates for members.
+var userStatusId = await client.UserStatuses.Create(bookId, page, percent, comment);
+
+// Delete a status update.
+var topics = await client.UserStatuses.Delete(userStatusId);
 ```
