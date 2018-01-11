@@ -33,9 +33,6 @@ var book = await client.Books.GetByBookId(bookId);
 // Get book information by book title & author name (for increased accuracy).
 var book = await client.Books.GetByTitle(title, authorName);
 
-// Gets a paginated list of books written by the given author.
-var books = await client.Books.GetListByAuthorId(authorId, page);
-
 // Search Goodreads for books.
 var bookWorks = await client.Books.Search(searchTerm, page, searchField);
 
@@ -50,6 +47,12 @@ var workIds = await client.Books.GetWorkIdsForBookIds(bookIds);
 
 // Get review statistics for a list of books by ISBN10 or ISBN13.
 var reviewStats = await client.Books.GetReviewStatsForIsbns(isbns);
+```
+
+##### Unauthorized client
+``` csharp
+// Gets a paginated list of books written by the given author.
+var books = await client.Books.GetListByAuthorId(authorId, page);
 ```
 
 ### Comments endpoints
