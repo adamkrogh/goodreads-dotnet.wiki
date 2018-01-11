@@ -49,7 +49,7 @@ var workIds = await client.Books.GetWorkIdsForBookIds(bookIds);
 var reviewStats = await client.Books.GetReviewStatsForIsbns(isbns);
 ```
 
-##### Unauthorized client
+##### Authorized client
 ``` csharp
 // Gets a paginated list of books written by the given author.
 var books = await client.Books.GetListByAuthorId(authorId, page);
